@@ -62,23 +62,6 @@ html.app-loading body::after{content:"";position:fixed;left:50%;top:50%;width:28
 @keyframes sb-spin{to{transform:rotate(360deg)}}
 </style>
 <script id="static-body-splash">(function(){var d=document.documentElement;d.classList.add('app-loading');function done(){d.classList.remove('app-loading')}var t=setTimeout(done,12000);function watch(){var r=document.getElementById('root');if(!r||!r.querySelector('.sb')){clearTimeout(t);done();return}var o=new MutationObserver(function(){if(!r.querySelector('.sb')){clearTimeout(t);o.disconnect();done()}});o.observe(r,{childList:true})}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',watch)}else{watch()}})();</script>
-<style id="information-alignment">
-@media (min-width:1160px) {
-  #root [style*="max-width: 400px"]:has(> #site-feedback) { max-width:1280px !important; width:100%; }
-  #site-feedback { display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title contact" "copy contact" "source links";gap:8px 32px;align-items:center;padding:30px 0 8px;border-top:1px solid #292c32; }
-  #site-feedback>:first-child {grid-area:title;text-align:left}
-  #site-feedback>:nth-child(2) {grid-area:copy;text-align:left;max-width:640px;margin:0}
-  #site-feedback>a {grid-area:contact;justify-self:end;margin:0}
-  #site-feedback>:nth-child(4) {grid-area:source;text-align:left;margin:16px 0 0}
-  #site-feedback>:last-child {grid-area:links;justify-self:end;margin:16px 0 0}
-  #root [style*="max-width: 400px"]:has(> #site-feedback) > :not(#site-feedback) { max-width:none; }
-  #root [style*="max-width: 400px"]:has(> #site-feedback) > :first-child { justify-content:flex-start; }
-  #root [style*="max-width: 400px"]:has(> #site-feedback) > :first-child > [aria-label="뒤로 가기"],
-  #root [style*="max-width: 400px"]:has(> #site-feedback) > :first-child > :last-child:not(h1) { display:none; }
-  #root [style*="max-width: 400px"]:has(> #site-feedback) > :first-child > h1 { text-align:left; flex:none; }
-}
-</style>
-<link rel="stylesheet" href="/desktop-footer.css">
 </head>
 
   <body>
@@ -88,6 +71,6 @@ html.app-loading body::after{content:"";position:fixed;left:50%;top:50%;width:28
     </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"><main class="sb"><nav aria-label="사이트 메뉴"><strong><a href="/">애니마블</a></strong><a href="/guides">가이드</a><a href="/discover">전체 애니</a><a href="/museum">애니 박물관</a><a href="/leaving-soon">곧 내려가요</a><a href="/search">검색</a></nav><article><h1>애니 박물관</h1><p>분기별 방영작과 제작사, 만화 원작을 전시실처럼 둘러보는 곳입니다.</p></article><footer><p>애니마블은 한국에서 볼 수 있는 애니메이션을 찾아 OTT별 시청 정보를 한곳에 모으는 서비스입니다. 시청 정보 마지막 확인: 2026-12-02 (한국 기준). 판권은 수시로 바뀌어 실제와 다를 수 있습니다. 작품 기본 정보 출처: AniList · 시청 정보 출처: JustWatch · 라프텔 · 웨이브 · 티빙 · 크런치롤.</p><p><a href="/guides">가이드</a> · <a href="/about">애니마블 소개</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/bookmark-guide">책갈피 사용법</a></p></footer></main></div>
-  <script src="/expo-static/static/js/web/entry-2885247dd5c9b6cceec49ae4cbd5f42a.js" defer></script>
+  <script src="/expo-static/static/js/web/entry-e1c647516cdc7dd1460d28dae8cd9dc5.js" defer></script>
 </body>
 </html>

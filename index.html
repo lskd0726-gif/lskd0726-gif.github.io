@@ -2,8 +2,6 @@
 <html lang="ko">
   <head><meta http-equiv="Cache-Control" content="no-cache, must-revalidate" /><meta http-equiv="Pragma" content="no-cache" />
     <meta charset="utf-8" />
-    <link rel="preconnect" href="https://graphql.anilist.co" crossorigin>
-    <link rel="preload" as="script" fetchpriority="high" href="/expo-static/static/js/web/entry-2885247dd5c9b6cceec49ae4cbd5f42a.js">
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <title>애니마블 - 애니 어디서 봐? OTT 한 번에 찾기</title>
@@ -27,7 +25,7 @@
     </style>
   <meta name="theme-color" content="#0B0D16">
 <meta name="description" content="보고 싶은 애니가 라프텔 · 넷플릭스 · 티빙 · 웨이브 · 왓챠 · 디즈니+ 중 어디에 있는지 한 번에 찾아 줍니다. 작품마다 볼 수 있는 OTT를 모아 두고, 곧 내려가는 작품도 알려 드려요.">
-<link rel="manifest" href="/manifest.webmanifest" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><meta name="apple-mobile-web-app-capable" content="yes" /><meta name="mobile-web-app-capable" content="yes" /><meta name="apple-mobile-web-app-title" content="모아니" /><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" /><meta name="naver-site-verification" content="c7b46dba8b42a1c762756e7775fdf043ca23a1c3" /><script async fetchpriority="low" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3384579611915540" crossorigin="anonymous"></script><!-- og:start 링크 미리보기 — scripts/build-og.mjs 가 넣는다. 직접 고치지 마세요. -->
+<link rel="manifest" href="/manifest.webmanifest" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><meta name="apple-mobile-web-app-capable" content="yes" /><meta name="mobile-web-app-capable" content="yes" /><meta name="apple-mobile-web-app-title" content="모아니" /><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" /><meta name="naver-site-verification" content="c7b46dba8b42a1c762756e7775fdf043ca23a1c3" /><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3384579611915540" crossorigin="anonymous"></script><!-- og:start 링크 미리보기 — scripts/build-og.mjs 가 넣는다. 직접 고치지 마세요. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="애니마블">
 <meta property="og:locale" content="ko_KR">
@@ -58,117 +56,25 @@
 .sb dd{margin:0}
 .sb ul,.sb ol{padding-left:20px;margin:0}
 .sb footer{margin-top:40px;font-size:13px;color:#9097AD}
-body{margin:0;background:#0a0b0d}
-#home-entry{box-sizing:border-box;max-width:1280px;padding:20px clamp(16px,4vw,40px);margin:auto;color:#edf0fa;font: 16px/1.5 system-ui,sans-serif}
-#home-entry header{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
-#home-entry strong{font-size:22px;letter-spacing:-.06em}
-#home-entry form{display:flex;flex:1;max-width:490px;min-width:0;border:1px solid #536481;border-radius:12px;background:#141821;overflow:hidden}
-#home-entry input,#home-entry button{font:inherit;min-height:44px;color:inherit;border:0}
-#home-entry input{min-width:0;flex:1;padding:0 14px;background:transparent}
-#home-entry button{background:#223654;padding:0 16px;cursor:pointer}
-#home-entry nav{display:flex;gap:20px;flex-wrap:wrap;margin-top:16px}
-#home-entry a{display:inline-flex;align-items:center;min-height:44px;color:#bccbed;text-decoration:none}
-#home-entry a:hover{text-decoration:underline}
-#home-entry [type=search]:focus-visible{outline-offset:-3px}
-#home-entry[hidden]{display:none}
-body:has(#home-entry:not([hidden])) .sb{box-sizing:border-box;width:100%;max-width:1280px;margin:auto;padding:12px clamp(16px,4vw,40px) 32px;background:#0a0b0d}
-body:has(#home-entry:not([hidden])) .sb>nav{display:none}
-body:has(#home-entry:not([hidden])) .sb>*{max-width:none}
-.sb article ul{display:flex;flex-wrap:wrap;gap:8px 24px;list-style:none;padding:0}
-.sb article li{line-height:1.7}
-body:has(#home-entry:not([hidden])){display:flex;flex-direction:column}
-body:has(#home-entry:not([hidden])) #home-entry{width:100%;margin:0 auto}
-body:has(#home-entry:not([hidden])) #root{min-height:0;height:auto}
-@media(min-width:1160px){
-  #site-feedback{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title contact" "copy contact" "source links";gap:8px 40px;align-items:center;margin-top:48px;padding:30px 0 8px;border-top:1px solid #292c32}
-  #site-feedback>:first-child{grid-area:title;text-align:left;font-size:17px;line-height:24px}
-  #site-feedback>:nth-child(2){grid-area:copy;max-width:680px;text-align:left;text-wrap:pretty;line-height:1.6;margin:0}
-  #site-feedback>a{grid-area:contact;justify-self:end;min-height:44px;margin:0;padding:0 20px}
-  #site-feedback>:nth-child(4){grid-area:source;text-align:left;margin:16px 0 0;line-height:1.6}
-  #site-feedback>:last-child{grid-area:links;justify-self:end;margin:16px 0 0;gap:4px}
-  #site-feedback>:last-child>a{display:inline-flex;align-items:center;min-height:40px;padding:0 10px;border-radius:8px;color:#aab1c0;text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
-  #site-feedback>:last-child>a:hover{color:#fff;background:#1a1d24}
-  #site-feedback>:last-child>a:focus-visible{outline:2px solid #7ba6ff;outline-offset:2px}
-  #site-feedback>:last-child>div{display:none}
-}
-@media(prefers-reduced-motion:no-preference){
-  #root :where(button,[role=button],[role=tab],a){transition-property:background-color,border-color,color;transition-duration:140ms;transition-timing-function:ease-out}
-}
+html.app-loading #root>.sb{visibility:hidden}
+html.app-loading body::before{content:"";position:fixed;top:0;right:0;bottom:0;left:0;background:#0A0B0D}
+html.app-loading body::after{content:"";position:fixed;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;border:3px solid rgba(255,255,255,.14);border-top-color:#4D8DFF;animation:sb-spin .8s linear infinite}
+@keyframes sb-spin{to{transform:rotate(360deg)}}
 </style>
-
-<style id="information-desktop">
-@media (min-width: 1160px) {
-  #root [style*="max-width: 400px"]:has(> #site-feedback) { max-width: 1040px !important; width: 100%; }
-  #root [style*="max-width: 400px"]:has(> #site-feedback) > :not(#site-feedback) { max-width: 860px; }
-  #root [style*="max-width: 400px"]:has(> #site-feedback) > #site-feedback {
-    display:grid;grid-template-columns:minmax(0,1fr) auto;
-    grid-template-areas:"title contact" "copy contact" "source links";
-    gap:8px 32px;align-items:center;margin-top:48px;padding:30px 0 8px;border-top:1px solid #292c32;
-  }
-  #site-feedback>:first-child{grid-area:title;text-align:left}
-  #site-feedback>:nth-child(2){grid-area:copy;text-align:left;max-width:640px;margin:0;line-height:1.6}
-  #site-feedback>a{grid-area:contact;justify-self:end;margin:0}
-  #site-feedback>:nth-child(4){grid-area:source;text-align:left;margin:16px 0 0;line-height:1.6}
-  #site-feedback>:last-child{grid-area:links;justify-self:end;margin:16px 0 0}
-  #site-feedback>:last-child>a{text-decoration:none;padding:10px;color:#aab1c0}
-  #site-feedback>:last-child>a:hover{color:#fff;background:#1a1d24;border-radius:8px}
-}
-</style>
-<style id="information-alignment">
-@media (min-width:1160px) {
-  #root [style*="max-width: 400px"]:has(> #site-feedback) { max-width:1280px !important; width:100%; }
-  #site-feedback { display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title contact" "copy contact" "source links";gap:8px 32px;align-items:center;padding:30px 0 8px;border-top:1px solid #292c32; }
-  #site-feedback>:first-child {grid-area:title;text-align:left}
-  #site-feedback>:nth-child(2) {grid-area:copy;text-align:left;max-width:640px;margin:0}
-  #site-feedback>a {grid-area:contact;justify-self:end;margin:0}
-  #site-feedback>:nth-child(4) {grid-area:source;text-align:left;margin:16px 0 0}
-  #site-feedback>:last-child {grid-area:links;justify-self:end;margin:16px 0 0}
-  #root [style*="max-width: 400px"]:has(> #site-feedback) > :not(#site-feedback) { max-width:none; }
-  #root [style*="max-width: 400px"]:has(> #site-feedback) > :first-child { justify-content:flex-start; }
-  #root [style*="max-width: 400px"]:has(> #site-feedback) > :first-child > [aria-label="뒤로 가기"],
-  #root [style*="max-width: 400px"]:has(> #site-feedback) > :first-child > :last-child:not(h1) { display:none; }
-  #root [style*="max-width: 400px"]:has(> #site-feedback) > :first-child > h1 { text-align:left; flex:none; }
-}
-</style>
-<link rel="stylesheet" href="/desktop-footer.css">
+<script id="static-body-splash">(function(){var d=document.documentElement;d.classList.add('app-loading');function done(){d.classList.remove('app-loading')}var t=setTimeout(done,12000);function watch(){var r=document.getElementById('root');if(!r||!r.querySelector('.sb')){clearTimeout(t);done();return}var o=new MutationObserver(function(){if(!r.querySelector('.sb')){clearTimeout(t);o.disconnect();done()}});o.observe(r,{childList:true})}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',watch)}else{watch()}})();</script>
 </head>
 
   <body>
     <!-- Use static rendering with Expo Router to support running without JavaScript. -->
-    
+    <noscript>
+      You need to enable JavaScript to run this app.
+    </noscript>
     <!-- The root element for your Expo app. -->
-    <section id="home-entry" aria-label="홈 바로가기">
-<header><strong>애니마블</strong><form action="/search" method="get" role="search"><input type="search" name="q" aria-label="작품명" placeholder="작품명으로 검색" required><button type="submit">검색</button></form></header>
-<nav aria-label="바로가기"><a href="/seasons">분기 애니</a><a href="/discover">전체 정보</a><a href="/museum">애니 박물관</a></nav>
-</section>
-<div id="root"><main class="sb"><nav aria-label="사이트 메뉴"><strong><a href="/">애니마블</a></strong><a href="/guides">가이드</a><a href="/discover">전체 애니</a><a href="/museum">애니 박물관</a><a href="/leaving-soon">곧 내려가요</a><a href="/search">검색</a></nav><article><h1>애니마블 — 애니 어디서 봐? OTT 한 번에 찾기</h1>
+    <div id="root"><main class="sb"><nav aria-label="사이트 메뉴"><strong><a href="/">애니마블</a></strong><a href="/guides">가이드</a><a href="/discover">전체 애니</a><a href="/museum">애니 박물관</a><a href="/leaving-soon">곧 내려가요</a><a href="/search">검색</a></nav><article><h1>애니마블 — 애니 어디서 봐? OTT 한 번에 찾기</h1>
 <p>애니마블은 보고 싶은 애니메이션이 한국의 어느 OTT에 있는지 한 번에 찾아 주는 서비스입니다. 라프텔 · 넷플릭스 · 왓챠 · 웨이브 · 티빙 · 디즈니+ · 크런치롤의 제공 정보를 작품마다 모아 두고, 판권이 바뀌면 다시 확인해 고칩니다.</p>
-<p>로그인 없이 분기별 방송 시간, 서비스 종료 예정작, 시리즈 시청 순서를 확인할 수 있어요.</p>
+<p>작품을 검색해 보관함에 담아 두고, 이번 분기 방영작의 한국 시간 방영 시각, 곧 서비스가 끝나는 작품, 시리즈 전체의 시청 순서를 볼 수 있습니다. 로그인 없이 쓸 수 있습니다.</p>
 <h2>가이드</h2><ul><li><p><a href="/guide/jujutsu-kaisen-watch-order"><strong>주술회전 보는 순서 — 1기부터 사멸회유까지</strong></a></p><p>TV 3개 시즌과 극장판 3편을 어떤 순서로 보면 되는지, 건너뛰어도 되는 작품은 무엇인지 정리했어요.</p></li></ul>
-<h2>많이 찾는 작품</h2><ul><li><a href="/anime/16498">진격의 거인</a> (2013) — 라프텔, 왓챠, 웨이브, 티빙</li><li><a href="/anime/101922">귀멸의 칼날</a> (2019) — 라프텔, 넷플릭스, 왓챠, 웨이브, 티빙</li><li><a href="/anime/113415">주술회전</a> (2020) — 라프텔, 넷플릭스, 왓챠, 웨이브, 티빙</li><li><a href="/anime/1535">데스노트</a> (2006) — 라프텔</li><li><a href="/anime/21459">나의 히어로 아카데미아</a> (2016) — 라프텔, 넷플릭스, 웨이브, 티빙, 크런치롤</li><li><a href="/anime/11061">헌터×헌터</a> (2011) — 넷플릭스, 왓챠, 웨이브, 티빙</li><li><a href="/anime/21087">원펀맨</a> (2015) — 라프텔, 넷플릭스, 왓챠, 웨이브, 티빙, 크런치롤</li><li><a href="/anime/21">원피스</a> (1999) — 라프텔, 넷플릭스, 왓챠, 웨이브, 티빙, 크런치롤</li><li><a href="/anime/20605">도쿄 구울</a> (2014) — 라프텔, 넷플릭스, 웨이브, 티빙</li><li><a href="/anime/20958">진격의 거인 2기</a> (2017) — 라프텔, 왓챠, 웨이브, 티빙</li><li><a href="/anime/5114">강철의 연금술사 BROTHERHOOD</a> (2009) — 라프텔, 왓챠, 웨이브, 티빙</li><li><a href="/anime/20">나루토</a> (2002) — 왓챠</li><li><a href="/anime/20954">목소리의 형태</a> (2016) — 라프텔, 넷플릭스, 왓챠, 웨이브, 티빙</li><li><a href="/anime/11757">소드 아트 온라인</a> (2012) — 라프텔, 웨이브, 티빙</li><li><a href="/anime/21519">너의 이름은</a> (2016) — 왓챠, 웨이브</li><li><a href="/anime/99147">진격의 거인 3기</a> (2018) — 라프텔, 넷플릭스, 왓챠, 웨이브, 티빙</li><li><a href="/anime/21856">나의 히어로 아카데미아 2기</a> (2017) — 라프텔, 넷플릭스, 왓챠, 웨이브, 티빙, 크런치롤</li><li><a href="/anime/110277">진격의 거인 The FINAL 파트 1</a> (2021) — 라프텔, 넷플릭스, 웨이브</li><li><a href="/anime/127230">체인소 맨</a> (2022) — 라프텔, 넷플릭스, 왓챠, 웨이브, 티빙</li><li><a href="/anime/101759">약속의 네버랜드</a> (2019) — 라프텔, 웨이브, 티빙</li></ul></article><footer><p>시청 정보 마지막 확인: 2026-12-02 (한국 기준). 판권은 수시로 바뀌어 실제와 다를 수 있습니다. 작품 기본 정보 출처: AniList · 시청 정보 출처: JustWatch · 라프텔 · 웨이브 · 티빙 · 크런치롤.</p><p><a href="/guides">가이드</a> · <a href="/about">애니마블 소개</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/bookmark-guide">책갈피 사용법</a></p></footer></main></div>
-  <script>
-(() => {
-  const entry = document.getElementById('home-entry');
-  const root = document.getElementById('root');
-  const finish = () => {
-    if (!entry.contains(document.activeElement)) entry.hidden = true;
-  };
-  const observer = new MutationObserver(() => {
-    if (root.querySelector('.sb') || !root.querySelector('input, a[href], [role="button"]')) return;
-    observer.disconnect();
-    finish();
-    entry.addEventListener('focusout', () => setTimeout(finish, 0));
-    entry.addEventListener('keydown', event => {
-      if (event.key === 'Escape') {
-        const target = root.querySelector('input, a[href], [role="button"]');
-        if (target) target.focus();
-        finish();
-      }
-    });
-  });
-  observer.observe(root, {childList:true, subtree:true});
-})();
-</script>
-<script src="/expo-static/static/js/web/entry-2885247dd5c9b6cceec49ae4cbd5f42a.js" defer></script>
+<h2>많이 찾는 작품</h2><ul><li><a href="/anime/16498">진격의 거인</a> (2013) — 라프텔, 왓챠, 웨이브, 티빙</li><li><a href="/anime/101922">귀멸의 칼날</a> (2019) — 라프텔, 넷플릭스, 왓챠, 웨이브, 티빙</li><li><a href="/anime/113415">주술회전</a> (2020) — 라프텔, 넷플릭스, 왓챠, 웨이브, 티빙</li><li><a href="/anime/1535">데스노트</a> (2006) — 라프텔</li><li><a href="/anime/21459">나의 히어로 아카데미아</a> (2016) — 라프텔, 넷플릭스, 웨이브, 티빙, 크런치롤</li><li><a href="/anime/11061">헌터×헌터</a> (2011) — 넷플릭스, 왓챠, 웨이브, 티빙</li><li><a href="/anime/21087">원펀맨</a> (2015) — 라프텔, 넷플릭스, 왓챠, 웨이브, 티빙, 크런치롤</li><li><a href="/anime/21">원피스</a> (1999) — 라프텔, 넷플릭스, 왓챠, 웨이브, 티빙, 크런치롤</li><li><a href="/anime/20605">도쿄 구울</a> (2014) — 라프텔, 넷플릭스, 웨이브, 티빙</li><li><a href="/anime/20958">진격의 거인 2기</a> (2017) — 라프텔, 왓챠, 웨이브, 티빙</li><li><a href="/anime/5114">강철의 연금술사 BROTHERHOOD</a> (2009) — 라프텔, 왓챠, 웨이브, 티빙</li><li><a href="/anime/20">나루토</a> (2002) — 왓챠</li><li><a href="/anime/20954">목소리의 형태</a> (2016) — 라프텔, 넷플릭스, 왓챠, 웨이브, 티빙</li><li><a href="/anime/11757">소드 아트 온라인</a> (2012) — 라프텔, 웨이브, 티빙</li><li><a href="/anime/21519">너의 이름은</a> (2016) — 왓챠, 웨이브</li><li><a href="/anime/99147">진격의 거인 3기</a> (2018) — 라프텔, 넷플릭스, 왓챠, 웨이브, 티빙</li><li><a href="/anime/21856">나의 히어로 아카데미아 2기</a> (2017) — 라프텔, 넷플릭스, 왓챠, 웨이브, 티빙, 크런치롤</li><li><a href="/anime/110277">진격의 거인 The FINAL 파트 1</a> (2021) — 라프텔, 넷플릭스, 웨이브</li><li><a href="/anime/127230">체인소 맨</a> (2022) — 라프텔, 넷플릭스, 왓챠, 웨이브, 티빙</li><li><a href="/anime/101759">약속의 네버랜드</a> (2019) — 라프텔, 웨이브, 티빙</li></ul></article><footer><p>애니마블은 한국에서 볼 수 있는 애니메이션을 찾아 OTT별 시청 정보를 한곳에 모으는 서비스입니다. 시청 정보 마지막 확인: 2026-12-02 (한국 기준). 판권은 수시로 바뀌어 실제와 다를 수 있습니다. 작품 기본 정보 출처: AniList · 시청 정보 출처: JustWatch · 라프텔 · 웨이브 · 티빙 · 크런치롤.</p><p><a href="/guides">가이드</a> · <a href="/about">애니마블 소개</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/bookmark-guide">책갈피 사용법</a></p></footer></main></div>
+  <script src="/expo-static/static/js/web/entry-e1c647516cdc7dd1460d28dae8cd9dc5.js" defer></script>
 </body>
 </html>
