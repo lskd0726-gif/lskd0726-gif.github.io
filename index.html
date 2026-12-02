@@ -85,7 +85,11 @@ body:has(#home-entry:not([hidden])) #root{min-height:0;height:auto}
   #site-feedback>:nth-child(2){grid-area:copy;max-width:680px;text-align:left;text-wrap:pretty;line-height:1.6;margin:0}
   #site-feedback>a{grid-area:contact;justify-self:end;min-height:44px;margin:0;padding:0 20px}
   #site-feedback>:nth-child(4){grid-area:source;text-align:left;margin:16px 0 0;line-height:1.6}
-  #site-feedback>:last-child{grid-area:links;justify-self:end;margin:16px 0 0;gap:9px}
+  #site-feedback>:last-child{grid-area:links;justify-self:end;margin:16px 0 0;gap:4px}
+  #site-feedback>:last-child>a{display:inline-flex;align-items:center;min-height:40px;padding:0 10px;border-radius:8px;color:#aab1c0;text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
+  #site-feedback>:last-child>a:hover{color:#fff;background:#1a1d24}
+  #site-feedback>:last-child>a:focus-visible{outline:2px solid #7ba6ff;outline-offset:2px}
+  #site-feedback>:last-child>div{display:none}
 }
 @media(prefers-reduced-motion:no-preference){
   #root :where(button,[role=button],[role=tab],a){transition-property:background-color,border-color,color;transition-duration:140ms;transition-timing-function:ease-out}
