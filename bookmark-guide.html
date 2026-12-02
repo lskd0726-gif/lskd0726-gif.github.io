@@ -62,6 +62,22 @@ html.app-loading body::after{content:"";position:fixed;left:50%;top:50%;width:28
 @keyframes sb-spin{to{transform:rotate(360deg)}}
 </style>
 <script id="static-body-splash">(function(){var d=document.documentElement;d.classList.add('app-loading');function done(){d.classList.remove('app-loading')}var t=setTimeout(done,12000);function watch(){var r=document.getElementById('root');if(!r||!r.querySelector('.sb')){clearTimeout(t);done();return}var o=new MutationObserver(function(){if(!r.querySelector('.sb')){clearTimeout(t);o.disconnect();done()}});o.observe(r,{childList:true})}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',watch)}else{watch()}})();</script>
+<style id="information-alignment">
+@media (min-width:1160px) {
+  #root [style*="max-width: 400px"]:has(> #site-feedback) { max-width:1280px !important; width:100%; }
+  #site-feedback { display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title contact" "copy contact" "source links";gap:8px 32px;align-items:center;padding:30px 0 8px;border-top:1px solid #292c32; }
+  #site-feedback>:first-child {grid-area:title;text-align:left}
+  #site-feedback>:nth-child(2) {grid-area:copy;text-align:left;max-width:640px;margin:0}
+  #site-feedback>a {grid-area:contact;justify-self:end;margin:0}
+  #site-feedback>:nth-child(4) {grid-area:source;text-align:left;margin:16px 0 0}
+  #site-feedback>:last-child {grid-area:links;justify-self:end;margin:16px 0 0}
+  #root [style*="max-width: 400px"]:has(> #site-feedback) > :not(#site-feedback) { max-width:none; }
+  #root [style*="max-width: 400px"]:has(> #site-feedback) > :first-child { justify-content:flex-start; }
+  #root [style*="max-width: 400px"]:has(> #site-feedback) > :first-child > [aria-label="뒤로 가기"],
+  #root [style*="max-width: 400px"]:has(> #site-feedback) > :first-child > :last-child:not(h1) { display:none; }
+  #root [style*="max-width: 400px"]:has(> #site-feedback) > :first-child > h1 { text-align:left; flex:none; }
+}
+</style>
 </head>
 
   <body>
