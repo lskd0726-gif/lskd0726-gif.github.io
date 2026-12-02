@@ -96,6 +96,24 @@ body:has(#home-entry:not([hidden])) #root{min-height:0;height:auto}
 }
 </style>
 
+<style id="information-desktop">
+@media (min-width: 1160px) {
+  #root [style*="max-width: 400px"]:has(> #site-feedback) { max-width: 1040px !important; width: 100%; }
+  #root [style*="max-width: 400px"]:has(> #site-feedback) > :not(#site-feedback) { max-width: 860px; }
+  #root [style*="max-width: 400px"]:has(> #site-feedback) > #site-feedback {
+    display:grid;grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"title contact" "copy contact" "source links";
+    gap:8px 32px;align-items:center;margin-top:48px;padding:30px 0 8px;border-top:1px solid #292c32;
+  }
+  #site-feedback>:first-child{grid-area:title;text-align:left}
+  #site-feedback>:nth-child(2){grid-area:copy;text-align:left;max-width:640px;margin:0;line-height:1.6}
+  #site-feedback>a{grid-area:contact;justify-self:end;margin:0}
+  #site-feedback>:nth-child(4){grid-area:source;text-align:left;margin:16px 0 0;line-height:1.6}
+  #site-feedback>:last-child{grid-area:links;justify-self:end;margin:16px 0 0}
+  #site-feedback>:last-child>a{text-decoration:none;padding:10px;color:#aab1c0}
+  #site-feedback>:last-child>a:hover{color:#fff;background:#1a1d24;border-radius:8px}
+}
+</style>
 </head>
 
   <body>
