@@ -99,5 +99,6 @@ function outroHTML(o) {
     console.log('saved', name);
   }
   fs.unlinkSync(path.join(OUT, '.tmp.html'));
+  if (data.caption) { fs.writeFileSync(path.join(OUT, 'caption.txt'), data.caption + '\n'); console.log('saved caption.txt'); }
   await browser.close();
 })();

@@ -13,8 +13,8 @@
 Claude Code에서 `/cardnews <주제>` 또는 "○○ 카드뉴스 만들어줘"라고 하면 아래 순서로 진행됩니다.
 
 ```
-주제 → cardnews-researcher → cardnews-copywriter → fetch.js → render.js → cardnews-checker → 보관·전달
-       (작품·방영일·OTT)    (data.json 문구)    (이미지·폰트) (PNG 생성)  (통과/반려)     (날짜 폴더·커밋)
+주제 → cardnews-researcher → cardnews-copywriter → check_copy.js → fetch.js → render.js → cardnews-checker → 보관·전달
+       (작품·방영일·OTT)    (data.json 문구)    (문체 자동 검사) (이미지·폰트) (PNG 생성)  (통과/반려)     (날짜 폴더·커밋)
 ```
 
 | 파일 | 역할 |
@@ -24,7 +24,9 @@ Claude Code에서 `/cardnews <주제>` 또는 "○○ 카드뉴스 만들어줘"
 | `.claude/agents/cardnews-copywriter.md` | 표지 제목, 해시태그 2개, 소개 4줄, 마무리 질문 |
 | `.claude/agents/cardnews-checker.md` | 틀·넘침·이미지·사실·OTT·스포일러 검수 |
 | `카드뉴스/생성기/fetch.js` | AniList 이미지·정보, Pretendard 폰트 받기 |
-| `카드뉴스/생성기/render.js` | data.json → 표지·작품·마무리 PNG |
+| `카드뉴스/생성기/render.js` | data.json → 표지·작품·마무리 PNG + caption.txt |
+| `카드뉴스/생성기/check_copy.js` | 문구 자동 검사: 온점, AI 말투, 욕설·혐오 표현, 줄 수·길이, 해시태그 |
+| `카드뉴스/문체가이드.md` | 사람이 쓴 것 같은 말투 규칙 (트위터·디시·인스타 참고) |
 
 OpenAI Codex는 저장소 루트의 `AGENTS.md`를 읽고 같은 순서로 진행합니다 (에이전트 역할을 단계로 합침).
 
@@ -33,6 +35,7 @@ OpenAI Codex는 저장소 루트의 `AGENTS.md`를 읽고 같은 순서로 진�
 ## 직접 실행하기
 ```bash
 cd 카드뉴스/생성기
+node check_copy.js ../<날짜_주제>/data.json   # 문체 검사 (오류 0개여야 함)
 node fetch.js ../<날짜_주제>/data.json
 NODE_PATH=$(npm root -g) node render.js ../<날짜_주제>/data.json ../<날짜_주제>
 ```

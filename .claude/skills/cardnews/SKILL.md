@@ -5,7 +5,7 @@ description: 애니마블 인스타 카드뉴스를 만든다 (애니 신작, �
 
 # 카드뉴스 워크플로우
 
-틀 규칙은 `카드뉴스/CLAUDE.md`가 기준이다. 시작 전에 읽는다.
+틀 규칙은 `카드뉴스/CLAUDE.md`, 말투 규칙은 `카드뉴스/문체가이드.md`가 기준이다. 시작 전에 둘 다 읽는다.
 작업 폴더 이름: `카드뉴스/<오늘 날짜 YYYY-MM-DD>_<주제-하이픈>/`
 
 ## 0. 주제 정하기
@@ -23,6 +23,8 @@ description: 애니마블 인스타 카드뉴스를 만든다 (애니 신작, �
 - cover: label, title(2줄), subtitle, grid(이미지 키 4개)
 - items[]: id, title, tags(2개), desc(4줄), meta, 필요하면 img / bg
 - outro.question: 주제에 맞는 질문 2줄
+- caption: 인스타 캡션
+- 받은 뒤 `node 카드뉴스/생성기/check_copy.js <data.json>`을 돌린다. 오류가 있으면 출력을 그대로 카피라이터에게 돌려보내 고치게 한다 (오류 0개까지).
 
 ## 3. 자료 받기 · 이미지 만들기
 ```bash
@@ -41,4 +43,4 @@ NODE_PATH=$(npm root -g) node render.js ../<작업 폴더>/data.json ../<작업 
 - 출력 파일명을 `00_표지.png`, `01_<제목>.png` … `NN_마무리.png`로 바꾼다.
 - `카드뉴스/README.md` 표에 한 줄 추가한다.
 - 커밋하고 개발 브랜치에 push한다.
-- 사용자에게 PNG 전체를 보내고, 확인이 필요한 항목(미확정 방영일 등)을 짧게 알린다.
+- 사용자에게 PNG 전체와 caption.txt를 보내고, 확인이 필요한 항목(미확정 방영일 등)을 짧게 알린다.
