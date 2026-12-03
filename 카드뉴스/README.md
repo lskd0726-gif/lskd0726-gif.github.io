@@ -9,9 +9,30 @@
 ## 틀 규칙
 애니 신작 · 추천 만화 · 장르별 추천은 [CLAUDE.md](CLAUDE.md)의 틀을 따릅니다.
 
-## 다시 만들기 (`생성기/render.js`)
-1. 작업 폴더에 `render.js`, `data.json`, `img/`(작품 이미지, 파일명 = AniList ID), `font/`(Pretendard: `npm pack pretendard@1.3.9` 후 압축 해제)를 둡니다.
-2. `data.json`에서 작품 ID·제목·해시태그 2개·소개 4줄·방영/OTT 한 줄을 바꿉니다.
-3. `node render.js` → `out/`에 표지, 작품별 장, 마무리 장 PNG가 생깁니다. 마무리 질문은 `data.json`의 `outro.question`으로 바꿉니다.
+## 워크플로우 (Claude Code 하네스)
+Claude Code에서 `/cardnews <주제>` 또는 "○○ 카드뉴스 만들어줘"라고 하면 아래 순서로 진행됩니다.
 
-작품 이미지는 AniList(`s4.anilist.co`)에서 받습니다. 게시할 때 이미지 출처를 함께 적어 주세요.
+```
+주제 → cardnews-researcher → cardnews-copywriter → fetch.js → render.js → cardnews-checker → 보관·전달
+       (작품·방영일·OTT)    (data.json 문구)    (이미지·폰트) (PNG 생성)  (통과/반려)     (날짜 폴더·커밋)
+```
+
+| 파일 | 역할 |
+|---|---|
+| `.claude/skills/cardnews/SKILL.md` | 전체 순서 (스킬) |
+| `.claude/agents/cardnews-researcher.md` | 주제 후보, 작품 선정, 방영일·국내 OTT 확인 |
+| `.claude/agents/cardnews-copywriter.md` | 표지 제목, 해시태그 2개, 소개 4줄, 마무리 질문 |
+| `.claude/agents/cardnews-checker.md` | 틀·넘침·이미지·사실·OTT·스포일러 검수 |
+| `카드뉴스/생성기/fetch.js` | AniList 이미지·정보, Pretendard 폰트 받기 |
+| `카드뉴스/생성기/render.js` | data.json → 표지·작품·마무리 PNG |
+
+굿즈 카드뉴스는 틀을 받은 뒤 추가합니다.
+
+## 직접 실행하기
+```bash
+cd 카드뉴스/생성기
+node fetch.js ../<날짜_주제>/data.json
+NODE_PATH=$(npm root -g) node render.js ../<날짜_주제>/data.json ../<날짜_주제>
+```
+`data.json` 형식은 `생성기/data.example.json`을 참고하세요. 마무리 질문은 `outro.question`으로 바꿉니다.
+AniList(`graphql.anilist.co`, `s4.anilist.co`)에 접속할 수 있어야 합니다. 게시할 때 이미지 출처를 함께 적어 주세요.

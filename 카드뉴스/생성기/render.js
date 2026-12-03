@@ -1,12 +1,12 @@
 // 카드뉴스 자동 생성기: data.json + img/ → out/*.png (2000x2000)
-// 사용법: node render.js [data.json]
+// 사용법: node render.js <data.json> [출력 폴더]   (먼저 node fetch.js <data.json>)
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
 
 const ROOT = __dirname;
-const data = JSON.parse(fs.readFileSync(path.join(ROOT, process.argv[2] || 'data.json'), 'utf8'));
-const OUT = path.join(ROOT, 'out');
+const data = JSON.parse(fs.readFileSync(path.resolve(process.argv[2] || path.join(ROOT, 'data.json')), 'utf8'));
+const OUT = path.resolve(process.argv[3] || path.join(ROOT, 'out'));
 fs.mkdirSync(OUT, { recursive: true });
 
 const FONT = path.join(ROOT, 'font/package/dist/public/static');
