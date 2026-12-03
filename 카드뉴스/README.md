@@ -26,6 +26,8 @@ Claude Code에서 `/cardnews <주제>` 또는 "○○ 카드뉴스 만들어줘"
 | `카드뉴스/생성기/fetch.js` | AniList 이미지·정보, Pretendard 폰트 받기 |
 | `카드뉴스/생성기/render.js` | data.json → 표지·작품·마무리 PNG |
 
+OpenAI Codex는 저장소 루트의 `AGENTS.md`를 읽고 같은 순서로 진행합니다 (에이전트 역할을 단계로 합침).
+
 굿즈 카드뉴스는 틀을 받은 뒤 추가합니다.
 
 ## 직접 실행하기
