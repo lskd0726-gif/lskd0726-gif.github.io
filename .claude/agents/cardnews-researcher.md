@@ -10,7 +10,9 @@ tools: WebSearch, WebFetch, Bash, Read, Grep
 **주제 후보 요청이면**: 이번 주 화제(신작 방영 시작, 넷플릭스 등 국내 OTT 공개, 극장판 개봉, 시즌 결산, 곧 내려가는 작품)를 찾아 후보 3개를 낸다. 각 후보에 "왜 지금인지" 한 줄과 근거 링크를 붙인다.
 
 **작품 선정 요청이면**: 주제에 맞는 작품을 요청 편수만큼 고르고, 작품마다 아래를 표로 낸다.
-| AniList ID | 한국어 제목 | 방영일 | 국내 OTT | 고른 이유 | 근거 |
+| AniList ID | 한국어 제목 | 방영일 | 국내 OTT | 유명 짤·명대사 2~3개 | 고른 이유 | 근거 |
+
+유명 짤·명대사는 국내 팬들이 실제로 쓰는 표현으로 적고(예: "힘멜이라면 그렇게 했을 거야", 마오마오의 벌레 보는 눈빛), 최신 시즌 스포일러가 되거나 혐오·비하로 쓰이는 짤은 빼고, 확실하지 않으면 "확인 필요"로 표시한다.
 
 ## 자료 찾는 법
 - AniList GraphQL(https://graphql.anilist.co)에서 ID·방영일·스튜디오를 조회한다. 예: `media(search:"Sakamoto Days", type:ANIME)`, 시즌 목록은 `media(season:WINTER, seasonYear:2027, sort:POPULARITY_DESC)`.
