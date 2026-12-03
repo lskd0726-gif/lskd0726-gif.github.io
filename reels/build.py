@@ -18,7 +18,6 @@ lw=300; logo=logo.resize((lw,int(logo.height*lw/logo.width)),Image.LANCZOS)
 ov.alpha_composite(logo,((W-lw)//2,1570))
 ctext(d,190,"우사기 라이브",96,(255,255,255,255),stroke=7,shadow=5)      # 약
 ctext(d,280,"실화?",190,(255,214,0,255),stroke=11,shadow=7)              # 강
-ctext(d,1450,"요즘 난리난 그 영상 · 더미 텍스트 자리",38,(225,230,240,255),stroke=3,font=BG)
 ov.save("overlay_static.png")
 # ---- Korean subtitle segments (start,end,text,emphasis word)
 segs=[
