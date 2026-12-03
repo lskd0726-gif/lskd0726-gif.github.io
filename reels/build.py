@@ -17,7 +17,7 @@ logo=src.convert("RGBA"); logo.putalpha(a)
 lw=300; logo=logo.resize((lw,int(logo.height*lw/logo.width)),Image.LANCZOS)
 ov.alpha_composite(logo,((W-lw)//2,1570))
 ctext(d,190,"우사기 라이브",96,(255,255,255,255),stroke=7,shadow=5)      # 약
-ctext(d,280,"실화?",190,(255,214,0,255),stroke=11,shadow=7)              # 강
+ctext(d,280,"실화?",190,(40,140,255,255),stroke=11,shadow=7)              # 강
 ov.save("overlay_static.png")
 # ---- Korean subtitle segments (start,end,text,emphasis word)
 segs=[
@@ -46,7 +46,7 @@ for i,(s,e,t,hl) in enumerate(segs):
         pass
     if hl and hl in t:
         pre,post=t.split(hl,1)
-        parts=[(pre,(255,255,255,255)),(hl,(255,214,0,255)),(post,(255,255,255,255))]
+        parts=[(pre,(255,255,255,255)),(hl,(40,140,255,255)),(post,(255,255,255,255))]
     else: parts=[(t,(255,255,255,255))]
     cx=x
     for p,col in parts:
