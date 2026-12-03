@@ -75,10 +75,20 @@ function itemHTML(it) {
   </script>`;
 }
 
+// 마무리 장: Animarble 로고 + "많은 좋아요와 팔로워 부탁드립니다!" 배경 위에 질문 2줄
+function outroHTML(o) {
+  const lines = (o && o.question) || '여러분의 기대되는 신작 애니는 무엇인가요?\n많은 댓글로 알려주세요';
+  return `<style>${base}
+  .q{position:absolute;left:0;right:0;top:1246px;text-align:center;color:rgb(134,140,145);font-size:77px;line-height:102px;letter-spacing:-.5px}
+  </style><div class="stage" style="background:url(file://${path.join(ROOT, 'assets/outro_base.png')}) 0 0/2000px 2000px">
+  <div class="q">${br(lines)}</div></div>`;
+}
+
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 2000, height: 2000 } });
   const shots = [['00_cover', coverHTML(data.cover)], ...data.items.map((it, i) => [String(i + 1).padStart(2, '0') + '_' + it.id, itemHTML(it)])];
+  shots.push([String(data.items.length + 1).padStart(2, '0') + '_outro', outroHTML(data.outro)]);
   for (const [name, html] of shots) {
     const tmp = path.join(OUT, '.tmp.html');
     fs.writeFileSync(tmp, '<!doctype html><meta charset="utf-8">' + html);
