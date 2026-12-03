@@ -18,6 +18,7 @@
 - AniList GraphQL `https://graphql.anilist.co`로 ID와 방영일을 조회한다. 예: `media(search:"Sakamoto Days", type:ANIME)`, `media(season:WINTER, seasonYear:2027, sort:POPULARITY_DESC)`
 - 한국어 제목과 국내 OTT는 루트의 `og-data.json`에서 찾는다. 키 = AniList ID, `t` = 한국어 제목, `d` 끝의 "…에서 시청" = OTT. 신작에 OTT가 없으면 이전 시즌 OTT를 "1·2기 ○○"로 적거나 "국내 OTT 미정"으로 적는다.
 - 방영일은 공식 발표로 확인한다. 날짜까지 확정이 아니면 "2027년 4월"처럼 월까지만, 미발표면 "미정"으로 적는다. 추측을 사실처럼 쓰지 않는다.
+- **만화 추천이면**: `data.json`에 `"type": "MANGA"`를 넣고 AniList `type:MANGA`로 ID를 찾는다. 국내 정보는 `data/mangaPlatforms.json`(리디·네이버 시리즈 유무, 정발 제목), `data/mangaReleases.json`(국내 최신 권수)에서 찾고, `meta`는 "정발 완결 28권 · 리디 · 네이버 시리즈" 형식으로 적는다. 권수는 AniList(일본 기준)가 아니라 정발 기준이다.
 - 사용자가 요청하지 않으면 성인향(에치 위주) 작품은 고르지 않는다.
 - 작품마다 국내 팬들이 실제로 쓰는 **유명 짤·명대사 2~3개**를 근거와 함께 모은다 (예: 프리렌 "힘멜이라면 그렇게 했을 거야"). 스포일러가 되거나 혐오·비하로 쓰이는 짤은 뺀다.
 

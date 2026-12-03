@@ -22,13 +22,15 @@ const ids = [...new Set([...keys].map((k) => Number(k.replace(/_b$/, ''))))];
 const have = (k) => fs.readdirSync(IMG).some((n) => n.replace(/\.\w+$/, '') === k);
 
 (async () => {
-  const query = `query($ids:[Int]){Page(perPage:50){media(id_in:$ids,type:ANIME){
-    id title{romaji native} startDate{year month day} season seasonYear episodes format status
+  // data.type: "ANIME"(기본) 또는 "MANGA"(만화 추천)
+  const type = (data.type || 'ANIME').toUpperCase();
+  const query = `query($ids:[Int],$type:MediaType){Page(perPage:50){media(id_in:$ids,type:$type){
+    id title{romaji native} startDate{year month day} season seasonYear episodes volumes chapters format status
     studios(isMain:true){nodes{name}} coverImage{extraLarge} bannerImage}}}`;
   const res = await fetch('https://graphql.anilist.co', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({ query, variables: { ids } }),
+    body: JSON.stringify({ query, variables: { ids, type } }),
   });
   if (!res.ok) throw new Error('AniList 응답 오류 ' + res.status);
   const media = (await res.json()).data.Page.media;
@@ -56,6 +58,6 @@ const have = (k) => fs.readdirSync(IMG).some((n) => n.replace(/\.\w+$/, '') === 
 
   for (const m of media) {
     const d = m.startDate;
-    console.log(`${m.id}\t${m.title.romaji}\t${d.year || '?'}-${d.month || '?'}-${d.day || '?'}\t${m.studios.nodes.map((s) => s.name).join(', ')}`);
+    console.log(`${m.id}\t${m.title.romaji}\t${d.year || '?'}-${d.month || '?'}-${d.day || '?'}\t${m.status}${m.volumes ? ' ' + m.volumes + '권' : ''}\t${m.studios.nodes.map((s) => s.name).join(', ')}`);
   }
 })().catch((e) => { console.error(e.message); process.exit(1); });

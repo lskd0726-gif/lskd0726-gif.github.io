@@ -18,6 +18,8 @@ description: 애니마블 인스타 카드뉴스를 만든다 (애니 신작, �
 돌려받을 것: 작품별 AniList ID, 한국어 제목, 방영일(확정/월만/미정), 국내 OTT, 근거 링크.
 - 국내 OTT는 저장소 루트 `og-data.json`(애니마블 데이터, 키 = AniList ID)의 "…에서 시청" 부분을 쓴다. 신작에 정보가 없으면 이전 시즌 OTT를 "1·2기 ○○"로 적거나 "국내 OTT 미정".
 
+- 만화 추천이면 `data.json`에 `"type": "MANGA"`, meta는 "정발 완결 28권 · 리디 · 네이버 시리즈" (data/mangaPlatforms.json, data/mangaReleases.json 기준)
+
 ## 2. 문구 쓰기 → `cardnews-copywriter`
 1의 결과를 넘기고 `data.json` 초안을 받는다. 형식은 `카드뉴스/생성기/data.example.json`과 같다.
 - cover: label, title(2줄), subtitle, grid(이미지 키 4개)
