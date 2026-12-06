@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>구겨진 종이가 펴지며 나타나는 일러스트</title>
+<style>
+  html,body{margin:0;height:100%;background:#0e0d12;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  canvas{width:min(100vw,100vh);height:min(100vw,100vh);display:block;cursor:pointer}
+  #hint{position:fixed;bottom:14px;left:0;right:0;text-align:center;font:13px/1.4 system-ui,sans-serif;color:#aaa;pointer-events:none;transition:opacity .6s}
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1080"></canvas>
+<div id="hint">화면을 누르면 다시 재생됩니다</div>
+
+<script id="common" type="x-shader/x-vertex">
+precision highp float;
+precision highp int;
+uniform float uP;     // 펼침 진행도 0(뭉침) → 1(완전히 펴짐)
+uniform float uRes;   // 펴진 뒤 남는 잔주름 세기
+uniform float uSeed;
+
+float h21(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
+vec2 h22(vec2 p){ p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3))); return fract(sin(p)*43758.5453); }
+float vnoise(vec2 p){
+  vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
+  return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);
+}
+// 평면 조각(facet)들이 날카로운 주름선으로 이어지는 높이장 — 구겨진 종이의 핵심
+float facets(vec2 x,float K,float seed){
+  vec2 i=floor(x), f=fract(x);
+  float sw=0., sh=0.;
+  for(int j=-1;j<=1;j++) for(int k=-1;k<=1;k++){
+    vec2 g=vec2(float(k),float(j));
+    vec2 id=i+g;
+    vec2 pt=g+h22(id+seed)-f;
+    float w=exp(-K*dot(pt,pt));
+    vec2 r2=h22(id*1.7+seed+13.);
+    float h=(r2.x-.5)*.8+dot((r2-.5)*1.7,-pt);
+    sw+=w; sh+=w*h;
+  }
+  return sh/sw;
+}
+float creaseH(vec2 q){
+  vec2 w=q+.045*vec2(vnoise(q*3.+uSeed)-.5,vnoise(q*3.+7.3+uSeed)-.5);
+  return .55/4.2*facets(w*4.2,9.,1.+uSeed)
+        +.30/9.5*facets(w*9.5+3.,11.,7.+uSeed)
+        +.09/21.*facets(w*21.+9.,13.,3.+uSeed)
+        +.035/47.*facets(w*47.+2.,14.,5.+uSeed);
+}
+const float AMP=0.42;
+// 종이 위의 점(uv)이 3D 공간 어디에 놓이는지
+vec3 paperP(vec2 uv,out float cl,out float H){
+  vec2 q=vec2(uv.x-.5,.5-uv.y);
+  float r=length(q);
+  float a=.36*vnoise(q*2.4+4.1+uSeed)+.36*(1.-r/.7071);
+  cl=1.-smoothstep(a,a+.46,uP*1.19);
+  H=creaseH(q);
+  float irr=.92+.2*vnoise(q*2.1+9.+uSeed);
+  float s=mix(1.,.34*irr,cl);
+  vec2 pxy=q*s*vec2(1.,mix(1.,.82,cl));
+  float ang=cl*.55*(1.-r);
+  float ca=cos(ang), sa=sin(ang);
+  pxy=vec2(ca*pxy.x-sa*pxy.y, sa*pxy.x+ca*pxy.y);
+  float rn=r/.62;
+  float dome=.16*pow(max(0.,1.-rn*rn),.55)*(.75+.5*vnoise(q*3.+2.));
+  float z=cl*dome + cl*H*AMP*2.1;
+  return vec3(pxy,z);
+}
+</script>
+
+<script id="vs" type="x-shader/x-vertex">#version 300 es
+</script>
+
+<script>
+const COMMON = document.getElementById('common').textContent;
+const VS = `#version 300 es
+${COMMON}
+in vec2 aUV;
+uniform vec2 uShadow;
+out vec2 vUV;
+void main(){
+  float cl,H; vec3 P=paperP(aUV,cl,H);
+  vUV=aUV;
+  float k=1./(1.-P.z*.55);
+  vec2 s=vec2(P.x,P.y+P.z*.30)*k;
+  gl_Position=vec4(2.*s+uShadow, -P.z*1.2, 1.);
+}`;
+const FS = `#version 300 es
+${COMMON}
+uniform sampler2D uTex;
+uniform float uPass;   // 0 = 종이, 1 = 그림자
+uniform float uShA;
+in vec2 vUV;
+out vec4 o;
+vec3 toLin(vec3 c){return pow(c,vec3(2.2));}
+vec3 toSRGB(vec3 c){return pow(max(c,0.),vec3(1./2.2));}
+void main(){
+  if(uPass>.5){ o=vec4(0.,0.,0.,uShA); return; }
+  float e=.0011, c0,c1,c2,H0,H1,H2;
+  vec3 P0=paperP(vUV,c0,H0);
+  vec3 P1=paperP(vUV+vec2(e,0.),c1,H1);
+  vec3 P2=paperP(vUV+vec2(0.,e),c2,H2);
+  vec3 N=normalize(cross(P2-P0,P1-P0));
+  if(N.z<0.) N=-N;
+  vec2 gH=vec2(H1-H0,H2-H0)/e;
+  N=normalize(N+vec3(-gH.x,gH.y,0.)*uRes);
+
+  vec3 img=toLin(texture(uTex,vUV).rgb);
+  // 종이 뒷면: 살짝 따뜻한 흰색 + 인쇄가 비치는 듯한 옅은 얼룩
+  float fib=vnoise(vUV*vec2(900.,900.))*.5+vnoise(vUV*vec2(300.,300.))*.5;
+  float fibL=vnoise(vUV*vec2(60.,1100.));
+  float blot=vnoise(vUV*5.+uSeed)*.5+vnoise(vUV*13.)*.5;
+  vec3 back=toLin(vec3(.945,.935,.925))*(.97+.05*blot);
+  float reveal=smoothstep(.62,.18,c0);
+  vec3 base=mix(back,img,reveal);
+  // 섬유 질감 (펼쳐진 면에서도 은은하게)
+  float grain=1.+(fib-.5)*.075+(fibL-.5)*.05;
+  base*=grain;
+
+  vec3 L=normalize(vec3(-.52,.58,.62));
+  float dif=max(dot(N,L),0.);
+  float wrap=dot(N,L)*.5+.5;
+  float lit=.66+.40*dif+.14*wrap*wrap;
+  float flatL=.66+.40*L.z+.14*pow(L.z*.5+.5,2.);
+  float shade=lit/flatL;
+  // 골짜기는 더 어둡게 (AO)
+  float hn=clamp(H0/.10+.5,0.,1.);
+  float ao=1.-.26*c0*(1.-smoothstep(.05,.8,hn));
+  ao*=1.-.12*c0*smoothstep(.6,1.,1.-N.z*1.3);
+  vec3 Hh=normalize(L+vec3(0.,0.,1.));
+  float spec=pow(max(dot(N,Hh),0.),26.)*.05*(.4+c0);
+  vec3 tint=mix(vec3(1.),vec3(.95,.96,1.04),c0*(1.-N.z)); // 그늘은 살짝 푸르게
+  vec3 col=base*(shade*ao*tint*1.07)+spec;
+  o=vec4(toSRGB(col),1.);
+}`;
+const BG_VS=`#version 300 es
+in vec2 a; out vec2 v; void main(){ v=a*.5+.5; gl_Position=vec4(a,.999,1.); }`;
+const BG_FS=`#version 300 es
+precision highp float;
+in vec2 v; out vec4 o; uniform float uP;
+float h21(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
+void main(){
+  vec2 d=v-vec2(.5,.52);
+  float r=length(d);
+  vec3 c=mix(vec3(.915,.905,.945),vec3(.70,.69,.77),smoothstep(.05,.75,r));
+  c*=1.+(h21(v*1080.)-.5)*.025;
+  o=vec4(c,1.);
+}`;
+
+const cv=document.getElementById('c');
+const gl=cv.getContext('webgl2',{antialias:true,preserveDrawingBuffer:true,alpha:false});
+function sh(t,src){const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){console.error(gl.getShaderInfoLog(s));throw new Error(gl.getShaderInfoLog(s));}return s;}
+function prog(vs,fs){const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,vs));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);
+  if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));return p;}
+const pg=prog(VS,FS), bg=prog(BG_VS,BG_FS);
+
+// 종이 메쉬
+const N=window.MESH_N||420;
+const uv=new Float32Array((N+1)*(N+1)*2); let k=0;
+for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){uv[k++]=i/N;uv[k++]=j/N;}
+const idx=new Uint32Array(N*N*6); k=0;
+for(let j=0;j<N;j++)for(let i=0;i<N;i++){const a=j*(N+1)+i,b=a+1,c=a+N+1,d=c+1;idx[k++]=a;idx[k++]=b;idx[k++]=c;idx[k++]=b;idx[k++]=d;idx[k++]=c;}
+const STEP=4, NC=N/STEP; const idxC=new Uint32Array(NC*NC*6); k=0;
+for(let j=0;j<NC;j++)for(let i=0;i<NC;i++){const a=j*STEP*(N+1)+i*STEP,b=a+STEP,c=a+STEP*(N+1),d=c+STEP;idxC[k++]=a;idxC[k++]=b;idxC[k++]=c;idxC[k++]=b;idxC[k++]=d;idxC[k++]=c;}
+const vao=gl.createVertexArray(); gl.bindVertexArray(vao);
+const vb=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,vb); gl.bufferData(gl.ARRAY_BUFFER,uv,gl.STATIC_DRAW);
+const aUV=gl.getAttribLocation(pg,'aUV'); gl.enableVertexAttribArray(aUV); gl.vertexAttribPointer(aUV,2,gl.FLOAT,false,0,0);
+const ib=gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx,gl.STATIC_DRAW);
+const ibC=gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ibC); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idxC,gl.STATIC_DRAW);
+// 배경 쿼드
+const vaoBg=gl.createVertexArray(); gl.bindVertexArray(vaoBg);
+const bb=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,bb); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+const aBg=gl.getAttribLocation(bg,'a'); gl.enableVertexAttribArray(aBg); gl.vertexAttribPointer(aBg,2,gl.FLOAT,false,0,0);
+
+const U=n=>gl.getUniformLocation(pg,n);
+const uP=U('uP'),uRes=U('uRes'),uSeed=U('uSeed'),uShadow=U('uShadow'),uPass=U('uPass'),uShA=U('uShA'),uTex=U('uTex');
+
+// 타임라인 (초)
+const T_HOLD=1.0, T_END=7.6, T_TOTAL=10.4;
+const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x);};
+function params(t){
+  const x=Math.min(1,Math.max(0,(t-T_HOLD)/(T_END-T_HOLD)));
+  // 부드럽게 시작 → 중간에 가속 → 마지막에 살며시 안착, 약간씩 '툭툭' 펴지는 맥동
+  let p=.45*x+.55*(x*x*x*(x*(x*6-15)+10));
+  p+=.022*Math.sin(x*Math.PI*9)*Math.sin(x*Math.PI)*(1-x);
+  p=Math.min(1,Math.max(0,p));
+  const breath=.012*Math.sin(Math.min(t,T_HOLD)/T_HOLD*Math.PI*2)*(t<T_HOLD?1:0); // 정지 구간의 미세한 숨
+  return {p:Math.min(1,p+Math.max(0,breath)), res:.55*sm(.35,.85,x)*(1-sm(.85,1,x)*.82)+ .10*sm(.85,1,x) , x};
+}
+function draw(t){
+  const {p,res}=params(t);
+  gl.viewport(0,0,cv.width,cv.height);
+  gl.clearColor(0,0,0,1); gl.clearDepth(1); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
+  gl.useProgram(bg); gl.bindVertexArray(vaoBg); gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+
+  gl.useProgram(pg); gl.bindVertexArray(vao);
+  gl.uniform1f(uP,p); gl.uniform1f(uRes,res); gl.uniform1f(uSeed,0.);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,tex); gl.uniform1i(uTex,0);
+  // 부드러운 그림자: 흩어진 오프셋으로 여러 번 겹쳐 그림
+  const lift=Math.pow(1-p,.8);
+  const SH=window.SHADOW_PASSES||36;
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ibC);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ZERO,gl.ONE_MINUS_SRC_ALPHA);
+  gl.uniform1f(uPass,1);
+  for(let i=0;i<SH;i++){
+    const a=i*2.39996, rr=Math.sqrt((i+.5)/SH);
+    const sp=.004+.034*lift;
+    const ox=.010+.020*lift+Math.cos(a)*rr*sp, oy=-.014-.030*lift+Math.sin(a)*rr*sp;
+    gl.uniform2f(uShadow,ox,oy); gl.uniform1f(uShA,(.30/SH*2.6)*(0.35+.65*lift));
+    gl.drawElements(gl.TRIANGLES,idxC.length,gl.UNSIGNED_INT,0);
+  }
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);
+  gl.disable(gl.BLEND);
+  gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
+  gl.uniform1f(uPass,0); gl.uniform2f(uShadow,0,0);
+  gl.drawElements(gl.TRIANGLES,idx.length,gl.UNSIGNED_INT,0);
+}
+let tex;
+async function loadTex(){
+  const im=new Image(); im.src='image2.png'; await im.decode();
+  tex=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+}
+window.T_TOTAL=T_TOTAL; window.drawAt=draw;
+const qs=new URLSearchParams(location.search);
+loadTex().then(()=>{
+  window.READY=true;
+  if(qs.has('render')){ document.getElementById('hint').style.display='none'; if(qs.has('t')) draw(parseFloat(qs.get('t'))); return; }
+  let t0=performance.now();
+  const hint=document.getElementById('hint');
+  (function loop(now){ const t=(now-t0)/1000; draw(Math.min(t,T_TOTAL)); if(t>3)hint.style.opacity=0; requestAnimationFrame(loop); })(t0);
+  cv.addEventListener('click',()=>{t0=performance.now();hint.style.opacity=0;});
+});
+</script>
+</body>
+</html>
