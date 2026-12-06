@@ -48,7 +48,10 @@ def static_overlay(cfg, path):
     if cfg.get("title1"):
         center_text(d, TITLE1_Y, cfg["title1"], TITLE1_SIZE, WHITE, 7, shadow=5)
     if cfg.get("title2"):
-        center_text(d, TITLE2_Y, cfg["title2"], TITLE2_SIZE, BLUE, 11, shadow=7)
+        size = TITLE2_SIZE
+        while d.textlength(cfg["title2"], font=ImageFont.truetype(FONT, size)) > 1000:
+            size -= 5   # 긴 제목은 화면 폭에 맞게 줄임
+        center_text(d, TITLE2_Y + (TITLE2_SIZE - size) // 2, cfg["title2"], size, BLUE, 11, shadow=7)
     ov.save(path)
 
 
