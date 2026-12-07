@@ -6,6 +6,7 @@ const { chromium } = require('playwright');
 
 const ROOT = __dirname;
 const data = JSON.parse(fs.readFileSync(path.resolve(process.argv[2] || path.join(ROOT, 'data.json')), 'utf8'));
+data.handle = data.handle || '@ swan.377167'; // 계정명 기본값
 const OUT = path.resolve(process.argv[3] || path.join(ROOT, 'out'));
 fs.mkdirSync(OUT, { recursive: true });
 
