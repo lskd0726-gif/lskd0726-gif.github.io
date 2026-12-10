@@ -46,3 +46,6 @@ NODE_PATH=$(npm root -g) node render.js ../<작업 폴더>/data.json ../<작업 
 - `카드뉴스/README.md` 표에 한 줄 추가한다.
 - 커밋하고 개발 브랜치에 push한다.
 - 사용자에게 PNG 전체와 caption.txt를 보내고, 확인이 필요한 항목(미확정 방영일 등)을 짧게 알린다.
+
+## 6. 인스타 게시 (사용자가 요청할 때만)
+`AGENTS.md` 6단계대로 `instagram.js jpg` → 커밋·push → `post`(미리보기) → 사용자 확인 → `post --publish`.

@@ -46,3 +46,6 @@ NODE_PATH=$(npm root -g) node render.js ../<날짜_주제>/data.json ../<날짜_
 ```
 `data.json` 형식은 `생성기/data.example.json`을 참고하세요. 마무리 질문은 `outro.question`으로 바꿉니다.
 AniList(`graphql.anilist.co`, `s4.anilist.co`)에 접속할 수 있어야 합니다. 게시할 때 이미지 출처를 함께 적어 주세요.
+
+## 인스타그램 게시
+`생성기/instagram.js`가 Instagram Graph API로 캐러셀을 올립니다. 준비물과 순서는 [AGENTS.md](../AGENTS.md) 6단계를 보세요.

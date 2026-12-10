@@ -62,6 +62,17 @@ node render.js ../<결과 폴더>/data.json ../<결과 폴더>  # 표지 → 작
 - 커밋한다. `main`에 직접 push하지 않는다 (main은 사이트 배포용).
 - 사용자에게 결과와 확인이 필요한 항목(미확정 방영일 등)을 알린다.
 
+### 6단계: 인스타 게시 (사용자가 요청할 때만)
+```bash
+cd 카드뉴스/생성기
+NODE_PATH=$(npm root -g) node instagram.js jpg ../<결과 폴더>   # 인스타용/*.jpg (1080×1080)
+# 인스타용 JPG를 커밋·push 한다 (인스타가 공개 GitHub 주소로 이미지를 가져감)
+node instagram.js post ../<결과 폴더>              # 미리보기: 이미지 주소·캡션 확인
+node instagram.js post ../<결과 폴더> --publish    # 실제 게시
+```
+- 게시는 되돌리기 어렵다. `--publish` 전에 미리보기 결과(장 순서, 캡션)를 사용자에게 보여 주고 확인을 받는다.
+- 토큰: 클라우드는 네트워크 시크릿(graph.facebook.com), 로컬은 `IG_ACCESS_TOKEN`. 계정 ID는 `instagram.json`의 `igUserId` (`node instagram.js whoami`로 찾는다).
+
 ## 실행 환경에 필요한 것
 - Node.js 18 이상
 - 네트워크: `graphql.anilist.co`, `s4.anilist.co`, npm 레지스트리(폰트·Playwright 설치)
