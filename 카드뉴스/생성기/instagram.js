@@ -51,7 +51,8 @@ async function makeJpgs(dir) {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1080, height: 1080 } });
   for (const n of pngs) {
-    await page.setContent(`<body style="margin:0"><img src="file://${path.resolve(dir, n)}" style="width:1080px;height:1080px;display:block">`);
+    const b64 = fs.readFileSync(path.resolve(dir, n)).toString('base64');
+    await page.setContent(`<body style="margin:0"><img src="data:image/png;base64,${b64}" style="width:1080px;height:1080px;display:block">`);
     await page.waitForLoadState('load');
     const out = path.join(jpgDir(dir), n.replace(/\.png$/, '.jpg'));
     await page.screenshot({ path: out, type: 'jpeg', quality: 90 });
@@ -62,7 +63,7 @@ async function makeJpgs(dir) {
 
 function rawUrl(file) {
   const remote = sh('git remote get-url origin');
-  const m = remote.match(/github\.com[/:]([^/]+)\/([^/.]+?)(?:\.git)?$/) || remote.match(/\/git\/([^/]+)\/([^/]+?)(?:\.git)?$/);
+  const m = remote.match(/github\.com[/:]([^/]+)\/([^/]+?)(?:\.git)?$/) || remote.match(/\/git\/([^/]+)\/([^/]+?)(?:\.git)?$/);
   if (!m) throw new Error('GitHub 저장소 주소를 알 수 없습니다: ' + remote);
   const branch = sh('git rev-parse --abbrev-ref HEAD');
   const top = sh('git rev-parse --show-toplevel');
