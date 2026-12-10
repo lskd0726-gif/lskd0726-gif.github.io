@@ -1,0 +1,14 @@
+{
+ "title1": "애니 '마슐' 실사영화",
+ "title2": "마력 0 근력 ∞",
+ "subs": [
+  {"start": 0.1, "end": 3.2, "text": "마력 0 · 근력 ∞", "highlight": "근력 ∞"},
+  {"start": 16.65, "end": 19.0, "text": "마법 VS 근육!!?", "highlight": "근육!!?"},
+  {"start": 19.0, "end": 20.26, "text": "함께 싸우는 동료", "highlight": null},
+  {"start": 20.26, "end": 21.08, "text": "마슈 번디드", "highlight": "마슈 번디드"},
+  {"start": 21.08, "end": 22.43, "text": "레몬 어빈", "highlight": "레몬 어빈"},
+  {"start": 22.43, "end": 23.08, "text": "핀 에임즈", "highlight": "핀 에임즈"},
+  {"start": 23.08, "end": 31.47, "text": "역대급으로 미친 적들", "highlight": "미친 적들"},
+  {"start": 39.0, "end": 40.3, "text": "2027.3.19 일본 개봉 예정", "highlight": "2027.3.19"}
+ ]
+}
