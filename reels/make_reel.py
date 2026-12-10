@@ -81,9 +81,13 @@ def main():
     tmp = tempfile.mkdtemp()
     static_overlay(cfg, f"{tmp}/overlay.png")
     inputs = ["-i", src, "-i", f"{tmp}/overlay.png"]
+    src_w = int(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                                "stream=width", "-of", "csv=p=0", src], capture_output=True, text=True).stdout.strip() or 1080)
+    # 저화질 원본은 노이즈를 줄이고 고품질로 확대한 뒤 선명하게 보정
+    enhance = "hqdn3d=1.5:1.5:6:6,scale=1080:-2:flags=lanczos,unsharp=5:5:0.9:3:3:0.4" if src_w < 1080 else "scale=1080:-2:flags=lanczos"
     chain = ("[0:v]split[a][b];"
              "[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=40:5,eq=brightness=-0.25[bg];"
-             "[b]scale=1080:-2[fg];[bg][fg]overlay=0:(H-h)/2+20[v0];[v0][1:v]overlay=0:0[v1]")
+             f"[b]{enhance}[fg];[bg][fg]overlay=0:(H-h)/2+20[v0];[v0][1:v]overlay=0:0[v1]")
     last = "v1"
     for i, s in enumerate(subs):
         p = f"{tmp}/sub{i:03d}.png"
@@ -93,8 +97,8 @@ def main():
         last = f"s{i}"
     chain += f";[{last}]format=yuv420p[v]"
     subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", chain,
-                    "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-crf", "20", "-preset", "medium",
-                    "-r", "30", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", out], check=True)
+                    "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-crf", "16", "-preset", "slow", "-profile:v", "high",
+                    "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True)
     print("done:", out)
 
 
