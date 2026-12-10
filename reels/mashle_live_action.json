@@ -1,72 +1,17 @@
 {
  "title1": "마슐 실사영화 예고편",
- "title2": "웃참 실패 ㅋㅋ",
+ "title2": "웃참 실패",
  "subs": [
-  {
-   "start": 0.1,
-   "end": 3.22,
-   "text": "마력 0 · 근력 ∞",
-   "highlight": "근력 ∞"
-  },
-  {
-   "start": 3.22,
-   "end": 5.05,
-   "text": "빵 먹는 중… 표정 무엇 ㅋㅋ",
-   "highlight": "표정 무엇"
-  },
-  {
-   "start": 6.14,
-   "end": 8.66,
-   "text": "마법이 날아오는데",
-   "highlight": null
-  },
-  {
-   "start": 8.66,
-   "end": 10.92,
-   "text": "멀쩡함 ㅋㅋㅋ",
-   "highlight": "멀쩡함"
-  },
-  {
-   "start": 11.62,
-   "end": 12.96,
-   "text": "여유 미쳤다",
-   "highlight": "여유"
-  },
-  {
-   "start": 12.96,
-   "end": 15.05,
-   "text": "벽을 발로 뚫어버림",
-   "highlight": "발로"
-  },
-  {
-   "start": 15.05,
-   "end": 16.01,
-   "text": "(구경하는 할아버지)",
-   "highlight": null
-  },
-  {
-   "start": 16.01,
-   "end": 17.27,
-   "text": "인형이랑 투샷 ㅋㅋ",
-   "highlight": "투샷"
-  },
-  {
-   "start": 17.27,
-   "end": 19.13,
-   "text": "바위 앞에서 다들 진지",
-   "highlight": "진지"
-  },
-  {
-   "start": 19.13,
-   "end": 21.26,
-   "text": "이건 진짜 뭔데 ㅋㅋㅋ",
-   "highlight": "뭔데"
-  },
-  {
-   "start": 21.26,
-   "end": 22.6,
-   "text": "2027.3.19 일본 개봉 예정",
-   "highlight": "2027.3.19"
-  }
+  {"start": 0.05, "end": 1.86, "text": "마법 수업인데 바위가 굴러다님", "highlight": "바위"},
+  {"start": 1.86, "end": 5.08, "text": "마력은 0인데 근력은 무한대", "highlight": "무한대"},
+  {"start": 5.08, "end": 6.91, "text": "이 와중에 빵 먹는 표정 좀 봐", "highlight": "표정"},
+  {"start": 8.0, "end": 10.52, "text": "마법이 날아오는데", "highlight": null},
+  {"start": 10.52, "end": 12.78, "text": "아무렇지도 않음", "highlight": "아무렇지도"},
+  {"start": 13.48, "end": 14.82, "text": "여유 무슨 일이야", "highlight": "여유"},
+  {"start": 14.82, "end": 16.91, "text": "벽을 발로 뚫어버림", "highlight": "발로"},
+  {"start": 16.91, "end": 17.87, "text": "구경하는 할아버지", "highlight": null},
+  {"start": 17.87, "end": 19.13, "text": "인형이랑 투샷이라니", "highlight": "투샷"},
+  {"start": 19.13, "end": 21.26, "text": "이건 진짜 뭔데", "highlight": "뭔데"},
+  {"start": 21.26, "end": 22.6, "text": "2027년 3월 19일 일본 개봉 예정", "highlight": "3월 19일"}
  ]
 }
