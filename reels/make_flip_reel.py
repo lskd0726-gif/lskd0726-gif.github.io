@@ -33,15 +33,20 @@ def main():
         im = ImageOps.fit(Image.open(os.path.join(base, p)).convert("RGB"), (T.W, T.H), Image.LANCZOS)
         frames.append(Image.alpha_composite(im.convert("RGBA"), overlay).convert("RGB").tobytes())
 
-    per = max(1, round(cfg.get("seconds_per_image", 0.3) * FPS))
+    n = len(frames)
+    if "duration" in cfg:   # 전체 길이(초)를 정하면 장마다 프레임을 고르게 나눔
+        total = round(cfg["duration"] * FPS)
+        seq = [frames[min(f * n // total, n - 1)] for f in range(total)]
+    else:
+        per = max(1, round(cfg.get("seconds_per_image", 0.3) * FPS))
+        seq = [fr for fr in frames for _ in range(per)]
     proc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
                              "-s", f"{T.W}x{T.H}", "-r", str(FPS), "-i", "-",
                              "-c:v", "libx264", "-crf", "16", "-preset", "slow", "-pix_fmt", "yuv420p",
                              "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     for _ in range(cfg.get("loops", 3)):
-        for fr in frames:
-            for _ in range(per):
-                proc.stdin.write(fr)
+        for fr in seq:
+            proc.stdin.write(fr)
     proc.stdin.close()
     if proc.wait() != 0:
         sys.exit("ffmpeg failed")
