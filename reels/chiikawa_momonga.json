@@ -1,0 +1,13 @@
+{
+ "title1": "먼작귀 치이카와 괴롭히는",
+ "title2": "모몽가",
+ "subs": [
+  {"start": 0.0, "end": 0.6, "text": "모몽가 날아오는 중", "highlight": "모몽가"},
+  {"start": 0.6, "end": 2.6, "text": "치이카와 머리 위로 그대로 착지", "highlight": "머리 위로"},
+  {"start": 2.6, "end": 4.6, "text": "넘어뜨리고 열매 바구니까지 엎음", "highlight": "바구니"},
+  {"start": 4.6, "end": 6.6, "text": "그래놓고 팔짱 끼고 당당함", "highlight": "팔짱"},
+  {"start": 6.6, "end": 7.6, "text": "갑자기 얼굴 들이밀더니", "highlight": null},
+  {"start": 7.6, "end": 10.6, "text": "귀여운 척하면서 비비적거림", "highlight": "귀여운 척"},
+  {"start": 10.6, "end": 13.4, "text": "결국 둘 다 데굴데굴", "highlight": "데굴데굴"}
+ ]
+}
