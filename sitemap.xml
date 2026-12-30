@@ -13,6 +13,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://anijoa.com/ranking</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://anijoa.com/museum</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
